@@ -52,6 +52,80 @@
 })();
 
 
+/* ---- NAV LOGO EASTER EGG ----------------------------------- */
+(function initLogoEasterEgg() {
+  var logo      = document.querySelector('.nav-logo');
+  if (!logo) return;
+
+  var clickCount  = 0;
+  var resetTimer  = null;
+  var REQUIRED    = 4;
+  var TIMEOUT_MS  = 1500;
+  var TARGET_PAGE = 'secret.html'; /* ← change this to whatever page you want */
+
+  /* ---- tiny toast helper ------------------------------------ */
+  var toast = (function () {
+    var el = document.createElement('div');
+    el.style.cssText = [
+      'position:fixed',
+      'bottom:28px',
+      'left:50%',
+      'transform:translateX(-50%) translateY(20px)',
+      'background:rgba(0,0,0,0.75)',
+      'color:#fff',
+      'font-size:13px',
+      'padding:8px 18px',
+      'border-radius:999px',
+      'pointer-events:none',
+      'opacity:0',
+      'transition:opacity 0.25s ease, transform 0.25s ease',
+      'z-index:9999',
+      'white-space:nowrap'
+    ].join(';');
+    document.body.appendChild(el);
+
+    var hideTimer = null;
+
+    return {
+      show: function (msg) {
+        clearTimeout(hideTimer);
+        el.textContent   = msg;
+        el.style.opacity = '1';
+        el.style.transform = 'translateX(-50%) translateY(0)';
+        hideTimer = setTimeout(function () {
+          el.style.opacity   = '0';
+          el.style.transform = 'translateX(-50%) translateY(20px)';
+        }, 1200);
+      }
+    };
+  })();
+
+  /* ---- click handler ---------------------------------------- */
+  logo.style.cursor = 'pointer';
+
+  logo.addEventListener('click', function () {
+    clearTimeout(resetTimer);
+    clickCount++;
+
+    var remaining = REQUIRED - clickCount;
+
+    if (remaining > 0) {
+      toast.show('You are ' + remaining + ' step' + (remaining === 1 ? '' : 's') + ' away from something...');
+    } else {
+      /* 4th click — go! */
+      clickCount = 0;
+      window.location.href = TARGET_PAGE;
+      return;
+    }
+
+    /* reset counter if user stops clicking for TIMEOUT_MS */
+    resetTimer = setTimeout(function () {
+      clickCount = 0;
+    }, TIMEOUT_MS);
+  });
+})();
+
+
 /* ---- SECTION REVEAL ---------------------------------------- */
 (function initReveal() {
   var sections = document.querySelectorAll('.reveal-section');
