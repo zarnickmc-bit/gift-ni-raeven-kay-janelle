@@ -900,3 +900,17 @@ p {
     padding: 11px 16px;
   }
 }
+
+/* ---- VERSION TAG ------------------------------------------- */
+.version-tag {
+  position: fixed;
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 150;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--warm-dark);
+  opacity: 0.85;
+  max-width: none;
+  pointer-events: none;
+}
