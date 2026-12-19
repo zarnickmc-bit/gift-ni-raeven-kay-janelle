@@ -914,3 +914,20 @@ p {
   max-width: none;
   pointer-events: none;
 }
+
+/* ---- GIFT LOCK (before "Open Your Gift" is pressed) -------- */
+html.gift-locked,
+html.gift-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.gift-locked body {
+  touch-action: none;
+}
+
+html.gift-locked .music-toggle {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
