@@ -23,6 +23,60 @@
 })();
 
 
+/* ---- LOCK PAGE UNTIL "OPEN YOUR GIFT" ---------------------- */
+(function initGiftLock() {
+  /* always start at the top, even after a refresh */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+
+  /* style.css uses this class to block scrolling and hide the music button */
+  document.documentElement.classList.add('gift-locked');
+
+  /* small message at the bottom of the screen */
+  var note = document.createElement('div');
+  note.style.cssText = [
+    'position:fixed',
+    'bottom:28px',
+    'left:50%',
+    'transform:translateX(-50%) translateY(20px)',
+    'background:rgba(0,0,0,0.75)',
+    'color:#fff',
+    'font-size:13px',
+    'padding:8px 18px',
+    'border-radius:999px',
+    'pointer-events:none',
+    'opacity:0',
+    'transition:opacity 0.25s ease, transform 0.25s ease',
+    'z-index:9999',
+    'white-space:nowrap'
+  ].join(';');
+  note.textContent = 'open gift mo muna beh!';
+  document.body.appendChild(note);
+
+  var noteTimer = null;
+
+  function showNote() {
+    clearTimeout(noteTimer);
+    note.style.opacity   = '1';
+    note.style.transform = 'translateX(-50%) translateY(0)';
+    noteTimer = setTimeout(function () {
+      note.style.opacity   = '0';
+      note.style.transform = 'translateX(-50%) translateY(20px)';
+    }, 1500);
+  }
+
+  /* nav links can't jump down the page while it is locked */
+  document.querySelectorAll('.nav-links a, .mobile-link').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (document.documentElement.classList.contains('gift-locked')) {
+        e.preventDefault();
+        showNote();
+      }
+    });
+  });
+})();
+
+
 /* ---- NAV: scroll + mobile menu ----------------------------- */
 (function initNav() {
   var nav    = document.getElementById('main-nav');
@@ -181,6 +235,9 @@
 /* ---- OPEN GIFT button -------------------------------------- */
 function openGift() {
   var letter = document.getElementById('letter');
+
+  /* unlock scrolling and show the music button */
+  document.documentElement.classList.remove('gift-locked');
 
   /* Attempt to start music on this interaction.
      updateMusicButton fires automatically via the 'play' event listener. */
